@@ -1,63 +1,38 @@
+import java.math.BigDecimal;
+import java.util.Objects;
 
-public class DeliveryOrder {
-//    Scanner sc=new Scanner(System.in);
+public final class DeliveryOrder {
     private final String orderId;
     private final String customerName;
-    private final double weight;
+    private final BigDecimal weight;
     private final String destination;
     private final DeliveryPriority priority;
-    public DeliveryOrder(String orderId,String customerName,double weight,String destination,DeliveryPriority priority)
-    {
-        if (orderId == null || orderId.isBlank()) {
-            throw new IllegalArgumentException("Order ID cannot be null or blank.");
-        }
-        if (customerName == null || customerName.isBlank()) {
-            throw new IllegalArgumentException("Customer name cannot be null or blank.");
-        }
-        if (destination == null || destination.isBlank()) {
-            throw new IllegalArgumentException("Destination cannot be null or blank.");
-        }
-        if (!Double.isFinite(weight) || weight <= 0) {
+    private final Location location;
+
+    public DeliveryOrder(String orderId, String customerName, BigDecimal weight, String destination,
+                         DeliveryPriority priority, Location location) {
+        this.orderId = requireText(orderId, "Order ID");
+        this.customerName = requireText(customerName, "Customer name");
+        this.destination = requireText(destination, "Destination");
+        this.weight = Objects.requireNonNull(weight, "Weight");
+        if (weight.signum() <= 0) {
             throw new IllegalArgumentException("Weight must be greater than zero.");
         }
-        if (priority == null) {
-            throw new IllegalArgumentException("Priority cannot be null.");
+        this.priority = Objects.requireNonNull(priority, "Priority");
+        this.location = Objects.requireNonNull(location, "Location");
+    }
+
+    private static String requireText(String text, String field) {
+        if (text == null || text.isBlank()) {
+            throw new IllegalArgumentException(field + " cannot be blank.");
         }
-        this.orderId=orderId;
-        this.customerName=customerName;
-        this.weight=weight;
-        this.destination=destination;
-        this.priority=priority;
-    }
-    public String getOrderId()
-    {
-        return orderId;
+        return text.strip();
     }
 
-    public String getCustomerName() {
-        return customerName;
-    }
-
-    public double getWeight() {
-        return weight;
-    }
-
-    public String getDestination() {
-        return destination;
-    }
-
-    public DeliveryPriority getPriority() {
-        return priority;
-    }
-    @Override
-    public String toString()
-    {
-         return "Order{" +
-            "orderId='" + orderId + '\'' +
-            ", customerName='" + customerName + '\'' +
-            ", destination='" + destination + '\'' +
-            ", weight=" + weight +
-            ", priority='" + priority + '\'' +
-            '}';
-    }
+    public String getOrderId() { return orderId; }
+    public String getCustomerName() { return customerName; }
+    public BigDecimal getWeight() { return weight; }
+    public String getDestination() { return destination; }
+    public DeliveryPriority getPriority() { return priority; }
+    public Location getLocation() { return location; }
 }
