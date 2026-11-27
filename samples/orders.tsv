@@ -1,0 +1,6 @@
+# order ID	customer	weight (kg)	destination	priority	latitude	longitude
+O103	Kiran	50	Kukatpally	LOW	17.4948	78.3996
+O102	Arjun	30	Secunderabad	MEDIUM	17.4399	78.4983
+O101	Rahul	40	Hyderabad	HIGH	17.3850	78.4867
+O104	Meera	120	Hyderabad	LOW	17.3850	78.4867
+O105	Anita	65	Begumpet	LOW	17.4440	78.4660
