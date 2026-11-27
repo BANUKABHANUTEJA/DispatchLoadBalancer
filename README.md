@@ -17,6 +17,8 @@ mark `src` as the Sources Root and run `Main` with the project root as the worki
 
 ### Sample output
 
+![Sample dispatch console output showing 3 of 5 orders assigned, vehicle loads and distances, and two unassigned orders](docs/sample-output.png)
+
 ```text
 V101 | 70 / 100 kg | 6.23 km
   O101 | HIGH | 40 kg | Hyderabad | Rahul
