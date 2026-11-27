@@ -15,6 +15,21 @@ java -cp out Main
 On Bash, use `javac --release 11 -d out src/*.java` to compile. In IntelliJ IDEA,
 mark `src` as the Sources Root and run `Main` with the project root as the working directory.
 
+### Sample output
+
+```text
+V101 | 70 / 100 kg | 6.23 km
+  O101 | HIGH | 40 kg | Hyderabad | Rahul
+  O102 | MEDIUM | 30 kg | Secunderabad | Arjun
+V102 | 65 / 75 kg | 9.03 km
+  O105 | LOW | 65 kg | Begumpet | Anita
+Unassigned orders:
+  O104 | EXCEEDS_MAX_VEHICLE_CAPACITY
+  O103 | INSUFFICIENT_REMAINING_CAPACITY
+
+Assigned 3 of 5 orders | 2 vehicles used | 135 kg | 15.26 km
+```
+
 ## Use your own data
 
 ```sh
